@@ -1,0 +1,15 @@
+
+---
+- name: Deploy dynamic website using Jinja2
+  hosts: nginx_workers
+  become: true
+
+  tasks:
+    - name: Deploy worker-specific HTML page
+      ansible.builtin.template:
+        src: ../../templates/index.html.j2
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+

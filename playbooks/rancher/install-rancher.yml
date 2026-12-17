@@ -1,0 +1,27 @@
+
+---
+# Prepared for future learning.
+# Requires an existing Kubernetes cluster and Helm.
+# Do not execute in the current lab.
+
+- name: Install Rancher
+  hosts: rke2_servers
+  become: true
+
+  tasks:
+    - name: Add Rancher Helm repository
+      ansible.builtin.command:
+        cmd: helm repo add rancher-latest https://releases.rancher.com/server-charts/latest
+
+    - name: Update Helm repositories
+      ansible.builtin.command:
+        cmd: helm repo update
+
+    - name: Install Rancher
+      ansible.builtin.command:
+        cmd: >-
+          helm install rancher rancher-latest/rancher
+          --namespace cattle-system
+          --create-namespace
+          --set hostname=rancher.example.com
+

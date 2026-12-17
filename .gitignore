@@ -1,0 +1,6 @@
+inventory.ini
+inventory.ini.local
+*.pem
+*.key
+.env
+.aws/

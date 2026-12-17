@@ -1,0 +1,15 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ansible Dynamic Website</title>
+</head>
+<body>
+    <h1>Welcome to {{ inventory_hostname }}</h1>
+
+    <p>This website was deployed using Ansible Jinja2 templates.</p>
+
+    <p>Server IP: {{ ansible_host }}</p>
+</body>
+</html>
+

@@ -1,0 +1,24 @@
+
+global
+    log /dev/log local0
+    log /dev/log local1 notice
+    daemon
+
+defaults
+    log global
+    mode http
+    option httplog
+    timeout connect 5s
+    timeout client  30s
+    timeout server  30s
+
+frontend http_front
+    bind *:80
+    default_backend nginx_backend
+
+backend nginx_backend
+    balance roundrobin
+    option httpchk GET /
+    server worker1 172.31.42.111:80 check
+    server worker2 172.31.44.255:80 check
+

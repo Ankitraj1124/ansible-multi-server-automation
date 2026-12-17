@@ -1,0 +1,22 @@
+
+---
+# Prepared for future learning.
+# Do not execute on the current lab workers.
+
+- name: Install RKE2 Server
+  hosts: rke2_servers
+  become: true
+
+  tasks:
+    - name: Download and run RKE2 installation script
+      ansible.builtin.shell: |
+        curl -sfL https://get.rke2.io | sh -
+      args:
+        creates: /usr/local/bin/rke2
+
+    - name: Enable and start RKE2 server
+      ansible.builtin.service:
+        name: rke2-server
+        state: started
+        enabled: true
+

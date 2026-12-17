@@ -1,0 +1,41 @@
+
+---
+- name: Configure Nginx using Ansible templates and handlers
+  hosts: nginx_workers
+  become: true
+
+  tasks:
+    - name: Back up the original Nginx default configuration
+      ansible.builtin.copy:
+        src: /etc/nginx/sites-available/default
+        dest: /etc/nginx/sites-available/default.ansible-backup
+        remote_src: true
+        force: false
+
+    - name: Deploy custom Nginx configuration
+      ansible.builtin.template:
+        src: ../../templates/nginx-default.conf.j2
+        dest: /etc/nginx/sites-available/ansible-site.conf
+        owner: root
+        group: root
+        mode: '0644'
+      notify: Reload Nginx
+
+    - name: Enable custom Nginx configuration
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/ansible-site.conf
+        dest: /etc/nginx/sites-enabled/ansible-site.conf
+        state: link
+      notify: Reload Nginx
+
+    - name: Disable original default site
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: Reload Nginx
+
+  handlers:
+    - name: Reload Nginx
+      ansible.builtin.shell: nginx -t && systemctl reload nginx
+
+

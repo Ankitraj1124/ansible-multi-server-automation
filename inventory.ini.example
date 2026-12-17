@@ -1,0 +1,15 @@
+[nginx_workers]
+worker1 ansible_host=WORKER_1_PRIVATE_IP ansible_user=ubuntu
+worker2 ansible_host=WORKER_2_PRIVATE_IP ansible_user=ubuntu
+
+[nginx_workers:vars]
+ansible_ssh_private_key_file=/path/to/your/private-key.pem
+ansible_python_interpreter=/usr/bin/python3
+
+[haproxy]
+haproxy1 ansible_host=HAPROXY_PRIVATE_IP ansible_user=ubuntu
+
+[haproxy:vars]
+ansible_ssh_private_key_file=/path/to/your/private-key.pem
+ansible_python_interpreter=/usr/bin/python3
+
